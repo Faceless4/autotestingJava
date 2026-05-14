@@ -1,4 +1,4 @@
-package com.autotests;
+package com.Logic;
 
 public enum RectanglePosition {
     INSIDE,
