@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.hamcrest.Matchers.equalTo;
 import static io.restassured.RestAssured.given;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.hamcrest.Matchers.lessThan;
 
 public class PostApiTests extends BaseApiTest {
 
@@ -36,5 +37,23 @@ public class PostApiTests extends BaseApiTest {
                 .then()
                 .statusCode(404)
                 .body(equalTo("{}"));
+    }
+    @Test
+    void getPostShouldContainJsonContentType() {
+        given()
+                .when()
+                .get("/posts/1")
+                .then()
+                .statusCode(200)
+                .contentType("application/json; charset=utf-8");
+    }
+    @Test
+    void responseTimeShouldBeLessThanThreeSeconds() {
+        given()
+                .when()
+                .get("/posts/1")
+                .then()
+                .statusCode(200)
+                .time(lessThan(3000L));
     }
 }
